@@ -1,0 +1,16 @@
+name: doa-gateway
+services:
+  opa:
+    image: openpolicyagent/opa@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--authorization=basic", "--log-level=error", "/policies"]
+    ports:
+      - "127.0.0.1:8181:8181"
+    volumes:
+      - ./policies/gateway.rego:/policies/gateway.rego:ro
+      - ./policies/authz.rego:/policies/authz.rego:ro
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

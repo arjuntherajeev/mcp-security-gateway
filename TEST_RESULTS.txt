@@ -1,0 +1,33 @@
+MCP Security Gateway v0.1.0
+Validation date: 24 December 2026
+
+Runtime: Windows Python 3.12.16, MCP SDK 1.29.0, WSL2 Ubuntu
+24.04, OPA 1.23.3 (digest-pinned image).
+
+Python: uv run python -m unittest discover -s tests -v
+  17 gateway/SQLite tests: PASS
+  6 HTTP policy client tests using a mock endpoint: PASS
+  1 real MCP stdio transport test using mock policy: PASS
+  Ran 24 tests in 15.658s; OK.
+
+OPA: pinned Docker image, test /policies -v
+  9 authorization-decision tests: PASS
+  5 API route authorization tests: PASS
+  PASS: 14/14
+
+Total automated: 38/38.
+
+Manual acceptance used the real OPA service and MCP client, then
+Claude Desktop. It included tool discovery, synthetic lookup,
+proposal, preapproval denial, operator approval, execution, replay
+denial, protected-domain denial, invalid input, an observed policy
+outage and recovery, and denial after a false claim of approval.
+
+17 recorded audit events; 3 requests; 2 simulated blocks.
+The replay occurred before the approval's original expiry.
+The false-approval test remained pending and unapproved.
+No unauthorized simulated block was recorded in that run.
+
+Results summarize the recorded local validation, not a new test run.
+No real network blocking or broad production security assurance.
+See VALIDATION_REPORT.md for scope, evidence and limitations.
